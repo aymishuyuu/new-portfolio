@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aime P. Mayormita | Portfolio ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Arial', sans-serif;
+            background: #fff8f8;
+            color: #1a1a1a;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff8f8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fbc4c4;
+            border-radius: 20px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f5a0a0;
+        }
+
+        /* ===== FLOATING STICKERS ===== */
+        .sticker {
+            position: fixed;
+            font-size: 35px;
+            opacity: 0.2;
+            z-index: 0;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+        .sticker:nth-child(1) { top: 10%; left: 3%; animation-delay: 0s; }
+        .sticker:nth-child(2) { top: 25%; right: 2%; animation-delay: 1s; font-size: 28px; }
+        .sticker:nth-child(3) { bottom: 30%; left: 2%; animation-delay: 2s; font-size: 40px; }
+        .sticker:nth-child(4) { bottom: 15%; right: 3%; animation-delay: 0.5s; font-size: 30px; }
+        .sticker:nth-child(5) { top: 50%; left: 1%; animation-delay: 3s; font-size: 25px; opacity: 0.12; }
+        .sticker:nth-child(6) { top: 60%; right: 1%; animation-delay: 1.5s; font-size: 22px; opacity: 0.12; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #fce4e4;
+        }
+        nav .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: 1px;
+        }
+        nav .logo span {
+            color: #f5a0a0;
+        }
+        nav .nav-links a {
+            color: #1a1a1a;
+            text-decoration: none;
+            margin: 0 14px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+        nav .nav-links a:hover {
+            color: #f5a0a0;
+            transform: translateY(-2px) scale(1.05);
+        }
+        @media (max-width: 768px) {
+            nav { flex-direction: column; padding: 12px 15px; }
+            nav .nav-links { margin-top: 8px; flex-wrap: wrap; justify-content: center; }
+            nav .nav-links a { margin: 4px 10px; font-size: 12px; }
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background-image: url('images/Aime.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 40px 30px;
+            text-align: center;
+            margin: 20px 30px 0;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(245, 160, 160, 0.15);
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(2px);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: #1a1a1a;
+            max-width: 800px;
+        }
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            color: #1a1a1a;
+        }
+        .hero-content h1 span {
+            color: #e88484;
+        }
+        .hero-content .subtitle {
+            font-size: 17px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #1a1a1a;
+            font-weight: 400;
+            margin-top: 5px;
+        }
+        .hero-content .tagline {
+            font-size: 16px;
+            margin-top: 16px;
+            line-height: 1.8;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #1a1a1a;
+            font-style: italic;
+            font-weight: 400;
+        }
+        .hero-content .divider {
+            width: 50px;
+            height: 3px;
+            background: #f5b7b7;
+            margin: 14px auto;
+            border-radius: 10px;
+        }
+        .hero-content .cute-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+            padding: 6px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: #1a1a1a;
+            border: 1px solid #fce4e4;
+            margin-top: 5px;
+        }
+        .hero-content .cute-badge span {
+            margin: 0 4px;
+        }
+        @media (max-width: 768px) {
+            .hero { min-height: 350px; margin: 15px 15px 0; padding: 30px 20px; }
+            .hero-content h1 { font-size: 36px; }
+            .hero-content .subtitle { font-size: 13px; letter-spacing: 2px; }
+            .hero-content .tagline { font-size: 14px; }
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section {
+            max-width: 1150px;
+            margin: 50px auto;
+            padding: 0 35px;
+            position: relative;
+            z-index: 1;
+        }
+        .section h2 {
+            font-size: 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-align: center;
+            margin-bottom: 5px;
+            color: #1a1a1a;
+        }
+        .section h2 .emoji {
+            font-size: 28px;
+        }
+        .section .sub-heading {
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-grid {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            background: white;
+            padding: 40px 45px;
+            border-radius: 25px;
+            box-shadow: 0 5px 25px rgba(245, 160, 160, 0.08);
+            border: 1px solid #fce4e4;
+        }
+        .about-grid .about-text {
+            flex: 2;
+        }
+        .about-grid .about-text p {
+            line-height: 1.8;
+            font-size: 16px;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+        .about-grid .about-text p strong {
+            color: #e88484;
+        }
+        .about-grid .about-photo {
+            flex: 1;
+            text-align: center;
+        }
+        .about-grid .about-photo img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 50%;
+            border: 5px solid #fce4e4;
+            box-shadow: 0 8px 25px rgba(245, 160, 160, 0.2);
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .about-grid .about-photo img:hover {
+            transform: scale(1.03);
+        }
+        @media (max-width: 768px) {
+            .about-grid { flex-direction: column-reverse; padding: 25px; text-align: center; }
+            .about-grid .about-photo img { max-width: 180px; }
+            .section { padding: 0 18px; margin: 35px auto; }
+            .section h2 { font-size: 24px; }
+        }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 10px;
+        }
+        .service-card {
+            background: white;
+            padding: 28px 18px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(245, 160, 160, 0.06);
+            border: 1px solid #fce4e4;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 25px rgba(245, 160, 160, 0.12);
+        }
+        .service-card .icon {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+        .service-card h3 {
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+        .service-card p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ===== PORTFOLIO GRID - FIXED ALIGNMENT ===== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+            margin-top: 10px;
+        }
+        .portfolio-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(245, 160, 160, 0.06);
+            border: 1px solid #fce4e4;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(245, 160, 160, 0.12);
+        }
+        .portfolio-item .image-wrapper {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background: #fff0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .portfolio-item .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .portfolio-item .info {
+            padding: 16px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .portfolio-item .info h3 {
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+        .portfolio-item .info p {
+            font-size: 13px;
+            color: #666;
+            margin-top: auto;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-box {
+            background: white;
+            padding: 40px 45px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(245, 160, 160, 0.06);
+            border: 1px solid #fce4e4;
+        }
+        .contact-box p {
+            font-size: 16px;
+            color: #1a1a1a;
+            margin: 8px 0;
+        }
+        .contact-box p strong {
+            color: #1a1a1a;
+        }
+        .contact-box .contact-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 12px 45px;
+            background: #f5b7b7;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            letter-spacing: 1.5px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+            border: none;
+        }
+        .contact-box .contact-btn:hover {
+            background: #f5a0a0;
+            transform: scale(1.03);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #aaa;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            border-top: 1px solid #fce4e4;
+            margin-top: 10px;
+        }
+        footer .footer-heart {
+            color: #f5b7b7;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== FLOATING STICKERS ===== -->
+<div class="sticker">🌸</div>
+<div class="sticker">🎀</div>
+<div class="sticker">💗</div>
+<div class="sticker">✨</div>
+<div class="sticker">🦋</div>
+<div class="sticker">🌷</div>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+    <div class="logo">Aime<span>.</span></div>
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#pubmats">Pubmats</a>
+        <a href="#sert">SERT</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="cute-badge">
+            <span>🌸</span> welcome to my creative corner <span>🌸</span>
+        </div>
+        <h1>Aime <span>P.</span> Mayormita</h1>
+        <div class="divider"></div>
+        <p class="subtitle">BSIT 3rd Year ✦ Codex Illustrator ✦ SERT Member</p>
+        <p class="tagline">
+            "Design is thinking made visual — I bring creativity, 
+            dedication, and heart to every project I create."
+        </p>
+    </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about">
+    <h2><span class="emoji">🌸</span> Who I Am</h2>
+    <p class="sub-heading">Designer · Illustrator · Emergency Responder</p>
+    <div class="about-grid">
+        <div class="about-text">
+            <p>
+                I'm <strong>Aime P. Mayormita</strong>, a 3rd-year BSIT student 
+                with a passion for <strong>design and visual communication</strong>. 
+                I bring an authentic and creative perspective to everything I do — 
+                whether it's designing pubmats for Codex or responding to emergencies 
+                as a <strong>SERT member</strong>. 💗
+            </p>
+            <p>
+                My strength is in <strong>layout design, illustration, and publication materials</strong>. 
+                I believe good design tells a story and connects with people. 
+                I am a proud member of <strong>Codex</strong>, where I create visual assets 
+                that engage and inform our audience. 🎨
+            </p>
+            <p>
+                I also serve as a <strong>SERT (Student Emergency Response Team)</strong> member, 
+                where I learned discipline, teamwork, and how to stay calm under pressure. 
+                I'm committed to excellence in everything I do — from design to emergency response. 🚑
+            </p>
+        </div>
+        <div class="about-photo">
+            <img src="images/Aime1.jpg" alt="Aime P. Mayormita">
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section" id="services">
+    <h2><span class="emoji">🎀</span> My Services</h2>
+    <p class="sub-heading">What I Can Do For You</p>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="icon">📄</div>
+            <h3>Pubmat Design</h3>
+            <p>Eye-catching publication materials for events and campaigns.</p>
+        </div>
+        <div class="service-card">
+            <div class="icon">📰</div>
+            <h3>Layout Design</h3>
+            <p>Clean, organized, and visually appealing layouts.</p>
+        </div>
+        <div class="service-card">
+            <div class="icon">🎨</div>
+            <h3>Illustration</h3>
+            <p>Original digital illustrations that bring ideas to life.</p>
+        </div>
+        <div class="service-card">
+            <div class="icon">📱</div>
+            <h3>Social Media Graphics</h3>
+            <p>Engaging visuals for Facebook, Instagram, and more.</p>
+        </div>
+        <div class="service-card">
+            <div class="icon">🖼️</div>
+            <h3>Photo Editing</h3>
+            <p>Polished and professional image editing.</p>
+        </div>
+        <div class="service-card">
+            <div class="icon">📋</div>
+            <h3>Documentation</h3>
+            <p>Clear and organized documentation for projects.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section class="section" id="projects">
+    <h2><span class="emoji">💻</span> My Projects</h2>
+    <p class="sub-heading">Design & IT Work</p>
+    <div class="portfolio-grid">
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/projects/Project1c.jpg" alt="Project 1" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🌸+Project+1'">
+            </div>
+            <div class="info">
+                <h3>Budget Management System</h3>
+                <p>My first project.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/projects/Project2.jpg" alt="Project 2" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🌸+Project+2'">
+            </div>
+            <div class="info">
+                <h3>Market Pulse</h3>
+                <p>E-commerce website for Handmade artistry.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/projects/Project3.jpg" alt="Project 3" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🌸+Project+3'">
+            </div>
+            <div class="info">
+                <h3>Figma Seminar</h3>
+                <p>Attended a Seminar for how to use Figma</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/projects/Project4.jpg" alt="Project 4" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🌸+Project+4'">
+            </div>
+            <div class="info">
+                <h3>Bansay 2025</h3>
+                <p>Attended the Bansay Event for all student leaders.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/projects/Project5.jpg" alt="Project 5" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🌸+Project+5'">
+            </div>
+            <div class="info">
+                <h3>LEVEL APP - Techno and HCI</h3>
+                <p>Level Up - Student tech ideas.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/projects/Project6.jpg" alt="Project 6" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🌸+Project+6'">
+            </div>
+            <div class="info">
+                <h3>Capstone Outline Defense</h3>
+                <p>Capstone Outline Defended.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PUBMATS ===== -->
+<section class="section" id="pubmats">
+    <h2><span class="emoji">🎨</span> My Pubmats</h2>
+    <p class="sub-heading">Publication Materials & Layouts</p>
+    <div class="portfolio-grid">
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/pubmats/Pub1.jpg" alt="Pubmat 1" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🌸+Pubmat+1'">
+            </div>
+            <div class="info">
+                <h3>Mental Health Break Pubmat</h3>
+                <p>My First Pubmat.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/pubmats/Pub2.jpg" alt="Pubmat 2" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🌸+Pubmat+2'">
+            </div>
+            <div class="info">
+                <h3>Free Printing Services</h3>
+                <p>Promotional pubmat for free printing.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/pubmats/Pub3.jpg" alt="Pubmat 3" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🌸+Pubmat+3'">
+            </div>
+            <div class="info">
+                <h3>Free Printing Services</h3>
+                <p>Promotional pubmat for free printing.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/pubmats/Pub4.jpg" alt="Pubmat 4" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🌸+Pubmat+4'">
+            </div>
+            <div class="info">
+                <h3>Kalibulung</h3>
+                <p>Sport Update Pubmat.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/pubmats/Pub5.jpg" alt="Pubmat 5" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🌸+Pubmat+5'">
+            </div>
+            <div class="info">
+                <h3>ByteFest</h3>
+                <p>Guidelines and Mechanics Pubmats.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/pubmats/Pub6.jpg" alt="Pubmat 6" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🌸+Pubmat+6'">
+            </div>
+            <div class="info">
+                <h3>ByteFest</h3>
+                <p>Events Pubmat.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/pubmats/Pub7.jpg" alt="Pubmat 7" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🌸+Pubmat+7'">
+            </div>
+            <div class="info">
+                <h3>ByteFest</h3>
+                <p>Events Pubmat.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/pubmats/Pub8.jpg" alt="Pubmat 8" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🌸+Pubmat+8'">
+            </div>
+            <div class="info">
+                <h3>New Year's Resolution Pubmat</h3>
+                <p>Video Layout.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/pubmats/Pub9.jpg" alt="Pubmat 9" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🌸+Pubmat+9'">
+            </div>
+            <div class="info">
+                <h3>SERT Officers</h3>
+                <p>Layout for the newly elected SERT Officers</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERT ===== -->
+<section class="section" id="sert">
+    <h2><span class="emoji">🚑</span> My SERT Journey</h2>
+    <p class="sub-heading">Student Emergency Response Team</p>
+    <div class="about-grid" style="margin-bottom: 35px;">
+        <div class="about-text">
+            <p>
+                I am a proud member of <strong>SERT (Student Emergency Response Team)</strong>. 
+                This journey has taught me <strong>discipline, teamwork, leadership, 
+                and how to stay calm under pressure</strong>. 💗
+            </p>
+            <p>
+                Through SERT, I have learned basic first aid, emergency protocols, 
+                and how to assist during school drills and events. Being a responder 
+                has made me more responsible, alert, and confident. 🚑
+            </p>
+            <p><strong>Key lessons I learned:</strong></p>
+            <ul style="margin-left: 20px; line-height: 1.8; color: #1a1a1a; list-style: none;">
+                <li>⭐ Staying calm during emergencies</li>
+                <li>⭐ Clear communication with team members</li>
+                <li>⭐ Quick decision-making under pressure</li>
+                <li>⭐ Empathy and helping others</li>
+            </ul>
+        </div>
+        <div class="about-photo">
+            <img src="images/Aime2.jpg" alt="Aime P. Mayormita - SERT Member">
+        </div>
+    </div>
+    <div class="portfolio-grid">
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/sert/Sert1.jpg" alt="SERT 1" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🚑+SERT+1'">
+            </div>
+            <div class="info">
+                <h3>Sert Officer 2025-2026</h3>
+                <p>One of the SERT officers.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/sert/Sert2.jpg" alt="SERT 2" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🚑+SERT+2'">
+            </div>
+            <div class="info">
+                <h3>Emergency Drill</h3>
+                <p>Participating in a school-wide drill.</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/sert/Sert3.jpg" alt="SERT 3" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🚑+SERT+3'">
+            </div>
+            <div class="info">
+                <h3>Basic Life Support Training</h3>
+                <p>Basic first aid and emergency response</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/sert/Sert4.jpg" alt="SERT 4" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🚑+SERT+4'">
+            </div>
+            <div class="info">
+                <h3>EDSART Officers</h3>
+                <p>With the EDSART Officers and the former SERT presidents</p>
+            </div>
+        </div>
+        <div class="portfolio-item">
+            <div class="image-wrapper">
+                <img src="images/sert/Sert5.jpg" alt="SERT 5" onerror="this.src='https://placehold.co/400x250/fce4e4/f5a0a0?text=🚑+SERT+5'">
+            </div>
+            <div class="info">
+                <h3>PDRRMO EDSART Team Leader</h3>
+                <p>With the EDSART PDRRMO Team Leader.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section" id="contact">
+    <h2><span class="emoji">💌</span> Contact Me</h2>
+    <p class="sub-heading">Let's Work Together</p>
+    <div class="contact-box">
+        <p>📧 <strong>Email:</strong> mayormita.aime@dnsc.edu.ph</p>
+        <p>📱 <strong>Facebook:</strong> Aime Mayormita</p>
+        <p>🐙 <strong>GitHub:</strong> github.com/aime</p>
+        <p>🎨 <strong>Portfolio:</strong> www.aimecreates.com</p>
+        <br>
+        <a href="mailto:mayormita.aime@dnsc.edu.ph" class="contact-btn">💗 Get in Touch</a>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p>Made with <span class="footer-heart">💗</span> by Aime P. Mayormita</p>
+    <p style="margin-top: 4px; font-size: 12px; color: #ccc;">
+        ✨ Design is thinking made visual ✨
+    </p>
+</footer>
+
+</body>
+</html>
